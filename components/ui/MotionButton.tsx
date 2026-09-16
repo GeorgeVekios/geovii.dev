@@ -6,10 +6,12 @@ export function MotionButton({
   href,
   children,
   variant = "default",
+  target,
 }: {
   href: string;
   children: React.ReactNode;
   variant?: "default" | "accent";
+  target?: "_blank";
 }) {
   const baseStyles = "inline-flex items-center rounded-lg px-5 py-2.5 text-sm font-medium transition-all";
   const variants = {
@@ -19,7 +21,12 @@ export function MotionButton({
 
   return (
     <motion.div whileHover={{ y: -2 }} whileTap={{ y: 0 }}>
-      <Link href={href} className={`${baseStyles} ${variants[variant]}`}>
+      <Link
+        href={href}
+        target={target}
+        rel={target === "_blank" ? "noopener noreferrer" : undefined}
+        className={`${baseStyles} ${variants[variant]}`}
+      >
         {children}
       </Link>
     </motion.div>

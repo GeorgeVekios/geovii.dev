@@ -1,4 +1,4 @@
-import { Mail, Github, Linkedin, FileText } from "lucide-react";
+import { Mail, Github, Linkedin } from "lucide-react";
 import { site } from "@/data/site";
 
 type Props = { className?: string };
@@ -8,7 +8,6 @@ export default function SocialBar({ className = "" }: Props) {
     { href: `mailto:${site.email}`, label: "Email", Icon: Mail },
     { href: site.github, label: "GitHub", Icon: Github },
     { href: site.linkedin, label: "LinkedIn", Icon: Linkedin },
-    { href: site.resumePath, label: "Résumé", Icon: FileText },
   ] as const;
 
   return (

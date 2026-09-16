@@ -2,11 +2,22 @@ import { Experience } from "@/types";
 
 export const experience: Experience[] = [
   {
+    company: "Department of War",
+    role: "Member of Technical Staff (GS-14)",
+    team: "Chief Digital and Artificial Intelligence Office (CDAO)",
+    start: "Aug 2026",
+    end: "Present",
+    bullets: [
+      "Build AI-first, mission-oriented software to solve complex and intricate problems at organizational scale.",
+      "Apply AI-native development practices to help deliver modern digital capabilities across one of the largest organizations in the world.",
+    ],
+  },
+  {
     company: "RSM US LLP",
     role: "Technical Consulting Associate",
     team: "Modern Work",
     start: "Oct 2025",
-    end: "Present",
+    end: "Jul 2026",
     bullets: [
       "Integrated Microsoft 365 solutions, specializing in SharePoint migrations, Power Automate, and Power Apps.",
       "Utilized Microsoft Copilot to optimize workflows and assisted clients in understanding Copilot applications.",

@@ -41,20 +41,8 @@ export default function EducationCard({ items }: { items: EducationItem[] }) {
                 </div>
               )}
 
-              {/* Row 2: Location (left) · GPA (right, no-wrap) */}
-              {(ed.location || ed.gpa) && (
-                <div className="flex items-baseline justify-between gap-2">
-                  <p className="text-sm text-muted/80 min-w-0">
-                    {ed.location}
-                  </p>
-                  {ed.gpa ? (
-                    <p className="text-sm font-medium text-accent shrink-0 whitespace-nowrap">
-                      {ed.gpa} GPA
-                    </p>
-                  ) : (
-                    <span />
-                  )}
-                </div>
+              {ed.location && (
+                <p className="text-sm text-muted/80">{ed.location}</p>
               )}
 
               {/* Optional bullets */}

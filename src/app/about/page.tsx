@@ -11,7 +11,7 @@ import FadeIn from "@/components/ui/FadeIn";
 export default function AboutPage() {
   return (
     <Section title="About">
-      {/* centered avatar + intro */}
+      {/* centered intro */}
       <AboutHeader data={about} />
 
       {/* full-width education card above grid */}
@@ -27,10 +27,15 @@ export default function AboutPage() {
         </div>
       </FadeIn>
 
-      {/* resume centered */}
+      {/* contact centered */}
       <FadeIn delay={0.95}>
       <div className="mt-8 flex justify-center">
-        <MotionButton href={site.resumePath}>View Resume</MotionButton>
+        <MotionButton
+          href={`mailto:${site.email}?subject=Resume%20inquiry`}
+          target="_blank"
+        >
+          Contact for résumé
+        </MotionButton>
       </div>
       </FadeIn>
     </Section>

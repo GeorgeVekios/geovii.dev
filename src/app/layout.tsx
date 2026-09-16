@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "George Vekios - Portfolio",
   description:
-    "Full-stack developer focused on clean UIs, reliable APIs, and practical cloud deployments.",
+    "AI-first developer solving complex, intricate problems at organizational scale.",
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",

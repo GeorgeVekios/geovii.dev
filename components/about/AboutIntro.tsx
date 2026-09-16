@@ -1,27 +1,13 @@
-import Image from "next/image";
 import Card from "@/components/ui/Card";
 import { AboutContent } from "@/types";
 
 export default function AboutIntro({ data }: { data: AboutContent }) {
-  const { avatar, intro, strengths, learning, education } = data;
+  const { intro, strengths, learning, education } = data;
 
   return (
     <>
       {/* Centered intro */}
       <div className="max-w-3xl mx-auto text-center">
-        {avatar && (
-          <div className="mx-auto relative h-20 w-20 rounded-full overflow-hidden ring-1 ring-black/10 dark:ring-white/10">
-            <Image
-              src={avatar}
-              alt="Profile photo"
-              fill
-              className="object-cover"
-              sizes="80px"
-              priority
-            />
-          </div>
-        )}
-
         {intro.map((p) => (
           <p
             key={p}
