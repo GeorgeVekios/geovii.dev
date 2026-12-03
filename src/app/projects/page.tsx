@@ -30,7 +30,7 @@ export default function ProjectsPage() {
           Three builds, each with a short case study: <em>problem, architecture, tradeoff, outcome.</em>
         </p>
       </LatticeIndex>
-      <p className="note">Earlier university and hackathon work. Work at the CDAO is not published here.</p>
+      <p className="note">Earlier university and hackathon work. Work at the SIO is not published here.</p>
     </SiteShell>
   );
 }

@@ -6,7 +6,7 @@ import { education, experience } from "@/data/experience";
 
 export const metadata: Metadata = {
   title: "Experience",
-  description: "Career record: CDAO, RSM US, and earlier technology roles, with education.",
+  description: "Career record: SIO (formerly CDAO), RSM US, and earlier technology roles, with education.",
 };
 
 export default function ExperiencePage() {
@@ -22,7 +22,7 @@ export default function ExperiencePage() {
           <span>Experience</span>
         </h1>
         <p className="line">
-          From Microsoft 365 consulting at RSM US to <em>AI-native engineering</em> at the CDAO.
+          From Microsoft 365 consulting at RSM US to <em>SI-native engineering</em> at the SIO (formerly CDAO).
         </p>
         <LivingLattice className="stage__object" shape="trajectory" fig="Fig. 1" caption="Trajectory" />
       </div>

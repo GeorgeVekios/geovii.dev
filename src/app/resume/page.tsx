@@ -7,7 +7,7 @@ import { stories } from "@/data/stories";
 
 export const metadata: Metadata = {
   title: "Résumé",
-  description: "One-page résumé for George Vekios, Member of Technical Staff at the CDAO.",
+  description: "One-page résumé for George Vekios, Member of Technical Staff at the SIO (formerly CDAO).",
 };
 
 const strip = (url: string) => url.replace(/^https?:\/\//, "");
@@ -28,7 +28,7 @@ export default function ResumePage() {
         <header className="resume__head">
           <h1>{site.name}</h1>
           <p className="resume__role">
-            {site.role} · {site.orgLong} ({site.org}), {site.department}
+            {site.role} · {site.orgLong} ({site.org}, {site.orgFormer}), {site.department}
           </p>
           <p className="resume__contact">
             <a href={`mailto:${site.email}`}>{site.email}</a>

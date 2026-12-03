@@ -4,11 +4,12 @@ export const site = {
   domain: "geovii.dev",
   name: "George Vekios",
   role: "Member of Technical Staff",
-  org: "CDAO",
-  orgLong: "Chief Digital and Artificial Intelligence Office",
+  org: "SIO",
+  orgLong: "Super Intelligence Office",
+  orgFormer: "formerly CDAO",
   department: "Department of War",
   description:
-    "George Vekios — Member of Technical Staff at the CDAO, building AI-native software at organizational scale for the Department of War.",
+    "George Vekios — Member of Technical Staff at the Super Intelligence Office (SIO, formerly CDAO), building SI-native software at organizational scale for the Department of War.",
   email: "georgevekios@gmail.com",
   github: "https://github.com/GeorgeVekios",
   linkedin: "https://linkedin.com/in/george-vekios",
@@ -24,7 +25,7 @@ export const pillars: IndexEntry[] = [
     href: "/experience",
     n: "01",
     title: "Experience",
-    description: "CDAO, RSM US & background",
+    description: "SIO (formerly CDAO), RSM US & background",
     meta: "2022–Now",
     shape: "trajectory",
     fig: "Fig. 1",
@@ -34,7 +35,7 @@ export const pillars: IndexEntry[] = [
     href: "/focus",
     n: "02",
     title: "Focus",
-    description: "AI-native systems & agent workflows",
+    description: "SI-native systems & agent workflows",
     meta: "Craft",
     shape: "boundary",
     fig: "Fig. 2",
@@ -72,6 +73,6 @@ export const focusPrinciples = [
 
 export const skills = [
   { label: "Engineering", items: "TypeScript, React, Next.js, C# / ASP.NET Core, Python / Flask, REST APIs, SQL" },
-  { label: "AI-native", items: "Agent workflows, evaluation loops, tool interfaces, Microsoft Copilot" },
+  { label: "SI-native", items: "Agent workflows, evaluation loops, tool interfaces, Microsoft Copilot" },
   { label: "Platform", items: "AWS, Azure, Linux, GitHub Actions CI/CD, Microsoft 365, Power Platform, PowerShell" },
 ] as const;

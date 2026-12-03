@@ -5,7 +5,7 @@ import { focusPrinciples, site } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Focus",
-  description: "How I build AI-native systems and agent workflows: three working principles.",
+  description: "How I build SI-native systems and agent workflows: three working principles.",
 };
 
 export default function FocusPage() {
@@ -21,7 +21,7 @@ export default function FocusPage() {
           <span>Focus</span>
         </h1>
         <p className="line">
-          <em>AI-native systems and agent workflows</em>, where deterministic software meets model-assisted judgment.
+          <em>SI-native systems and agent workflows</em>, where deterministic software meets model-assisted judgment.
         </p>
         <LivingLattice className="stage__object" shape="boundary" fig="Fig. 2" caption="Boundary" />
       </div>
@@ -42,7 +42,7 @@ export default function FocusPage() {
       </section>
 
       <p className="coda">
-        Off the clock, an ongoing curiosity about physical AI and robotics. Personal writing and the archive live at{" "}
+        Off the clock, an ongoing curiosity about physical SI and robotics. Personal writing and the archive live at{" "}
         <a href={site.personal} target="_blank" rel="noopener noreferrer" className="inline-link">
           {site.personalLabel} ↗
         </a>

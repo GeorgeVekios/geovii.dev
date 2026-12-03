@@ -33,7 +33,7 @@ export const stories: Story[] = [
     stackShort: "React · TS",
     summary:
       "Program requirements, cost assumptions, and career context in one place, so the tradeoffs of a complicated choice are easier to see.",
-    role: "Solo · AI-assisted build",
+    role: "Solo · SI-assisted build",
     status: "Local prototype",
     stack: ["React", "TypeScript", "Research synthesis", "Information design"],
     links: [],

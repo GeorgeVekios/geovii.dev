@@ -3,13 +3,13 @@ import type { Education, Experience } from "@/types";
 export const experience: Experience[] = [
   {
     company: "Department of War",
-    team: "Chief Digital and Artificial Intelligence Office (CDAO)",
+    team: "Super Intelligence Office (SIO, formerly CDAO)",
     role: "Member of Technical Staff",
     start: "Aug 2026",
     end: "Present",
     bullets: [
-      "Build AI-first, mission-oriented software to solve complex problems at organizational scale.",
-      "Apply AI-native engineering practices to deliver modern digital capabilities across one of the largest organizations in the world.",
+      "Build SI-first, mission-oriented software to solve complex problems at organizational scale.",
+      "Apply SI-native engineering practices to deliver modern digital capabilities across one of the largest organizations in the world.",
     ],
   },
   {

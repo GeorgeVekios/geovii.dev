@@ -32,7 +32,7 @@ export default function Home() {
             <span>Vekios</span>
           </h1>
           <p className="line">
-            Building <em>AI-native software</em> at organizational scale for the Department of War.
+            Building <em>SI-native software</em> at organizational scale for the Department of War.
           </p>
         </LatticeIndex>
 
