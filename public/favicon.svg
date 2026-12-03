@@ -1,4 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="6" fill="#1e1e1e"/>
-  <text x="16" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#569cd6" text-anchor="middle">gv</text>
+  <rect width="32" height="32" rx="7" fill="#121212"/>
+  <g fill="#ECE9E2" opacity="0.85">
+    <circle cx="9" cy="9" r="1.6"/><circle cx="16" cy="9" r="1.6"/><circle cx="23" cy="9" r="1.6"/>
+    <circle cx="9" cy="16" r="1.6"/><circle cx="23" cy="16" r="1.6"/>
+    <circle cx="9" cy="23" r="1.6"/><circle cx="16" cy="23" r="1.6"/>
+  </g>
+  <circle cx="16" cy="16" r="2.2" fill="#E2A657"/>
+  <circle cx="23" cy="23" r="2.2" fill="#E2A657"/>
 </svg>

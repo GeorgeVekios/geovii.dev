@@ -1,36 +1,28 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# geovii.dev
 
-## Getting Started
+Personal site of George Vekios, Member of Technical Staff at the CDAO. It's built as a "Ledger + Living Lattice": warm charcoal, hairline rules, ivory type, one amber signal, and a 216-point canvas figure that morphs between seven forms.
 
-First, run the development server:
+## Develop
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm ci
+npm run dev      # http://localhost:3000
+npm run lint
+npx tsc --noEmit
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Path | Purpose |
+| --- | --- |
+| `src/app/page.tsx` | Landing page: identity, lattice, three-pillar index |
+| `src/app/{experience,focus,projects,resume,contact}` | Subpages (`/about` redirects to `/experience`) |
+| `src/app/projects/[slug]` | Statically generated case studies |
+| `components/visual/LivingLattice.tsx` | HiDPI canvas point cloud with staggered morphing and a reduced-motion fallback |
+| `components/visual/lattice-forms.ts` | The seven 216-point forms |
+| `components/visual/LatticeIndex.tsx` | Ruled index that drives the lattice (hover, focus, tap, idle cycle) |
+| `components/site/*` | Header, footer, shell, copy-email, print button |
+| `data/*.ts` | Site, experience, and case-study content (single source for pages and résumé) |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Fonts load through `next/font/google`: Newsreader (display), Geist (body), Geist Mono (labels).
