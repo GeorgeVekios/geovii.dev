@@ -32,12 +32,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable}`} data-theme="vscode">
+    <html lang="en" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable}`} data-theme="studio">
       <body className="min-h-screen bg-background text-foreground antialiased">
         <MotionProvider>
           <div className="min-h-screen flex flex-col">
+            <a href="#main-content" className="skip-link">Skip to content</a>
             <Header />
-            <main className="flex-1 px-6 sm:px-10 lg:px-16 py-10">
+            <main id="main-content" className="flex-1 px-6 sm:px-10 lg:px-16 py-10">
               {children}
             </main>
             <Footer />

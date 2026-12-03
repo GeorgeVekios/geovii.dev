@@ -1,42 +1,42 @@
-import { ArrowDown } from "lucide-react";
-import { site } from "@/data/site";
-import FadeIn from "@/components/ui/FadeIn";
-import { MotionButton } from "@/components/ui/MotionButton";
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { ArrowDown, ArrowUpRight, Braces, Network, Workflow } from "lucide-react";
+
+const modes = [
+  { label: "AI-native", icon: Braces, description: "Intelligence, built into the experience.", nodes: ["CONTEXT", "REASONING", "INTERFACE"] },
+  { label: "Systems", icon: Network, description: "Complex problems. Connected systems.", nodes: ["SERVICES", "DATA", "APPLICATIONS"] },
+  { label: "Automation", icon: Workflow, description: "Less friction between an idea and impact.", nodes: ["TRIGGER", "WORKFLOW", "DELIVERY"] },
+];
 
 export default function WelcomeHero() {
+  const [active, setActive] = useState(0);
+  const mode = modes[active];
   return (
-    <section className="min-h-[70vh] sm:min-h-[80vh] flex items-center justify-center relative">
-      <FadeIn mode="mount" className="w-full">
-        <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-5xl sm:text-6xl font-extrabold tracking-tight">
-            <span className="block">
-              Hey, I&apos;m <span className="text-accent">{site.name.split(" ")[0]}</span>.
-            </span>
-            <span className="mt-2 block text-3xl sm:text-4xl font-medium text-muted">
-              AI-first developer solving intricate problems at organizational scale.
-            </span>
-          </h1>
-
-          <p className="mt-6 text-lg sm:text-xl text-muted max-w-2xl mx-auto">
-            I build AI-native software for complex, high-impact challenges.
-            Currently serving as a <span className="text-foreground font-medium">Member of Technical Staff</span> within CDAO at the Department of War.
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <MotionButton href="/projects" variant="accent">View my work</MotionButton>
-            <MotionButton href="/about">About me</MotionButton>
-          </div>
-
-          <a
-            href="#next"
-            aria-label="Scroll to content"
-            className="mt-14 inline-flex items-center justify-center h-10 w-10 rounded-full
-                     border border-border hover:border-accent/50 hover:text-accent transition-colors"
-          >
-            <ArrowDown className="h-5 w-5" />
-          </a>
+    <section className="studio-hero">
+      <div className="hero-topline"><span className="eyebrow">GEORGE VEKIOS / SOFTWARE ENGINEER</span><span className="eyebrow hero-edition">INDEPENDENT THINKING. CONNECTED SYSTEMS.</span></div>
+      <div className="hero-layout">
+        <div className="hero-copy">
+          <p className="hero-intro"><span className="status-dot" /> Currently building at CDAO</p>
+          <h1>Turning<br />complexity<br />into <span>possibility.</span></h1>
+          <p className="hero-description">I’m George. I build AI-native software that connects intricate systems to intuitive experiences.</p>
+          <div className="hero-actions"><Link href="#work" className="studio-button">Explore my work <ArrowDown size={17} /></Link><Link href="/about" className="text-link">A little about me <ArrowUpRight size={16} /></Link></div>
         </div>
-      </FadeIn>
+        <div className="system-panel">
+          <div className="system-caption"><span className="eyebrow">THE WAY I THINK</span><span className="eyebrow">0{active + 1} / 03</span></div>
+          <div className={`system-art system-mode-${active}`} aria-hidden="true">
+            <div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="orbit orbit-three" />
+            <svg className="system-lines" viewBox="0 0 400 360"><path d="M80 88L200 180L325 115M200 180L255 295M80 88L255 295L325 115Z" /></svg>
+            <div className="system-core"><span>g<span className="core-star">*</span></span></div>
+            <span className="system-node node-one"><i />{mode.nodes[0]}</span><span className="system-node node-two"><i />{mode.nodes[1]}</span><span className="system-node node-three"><i />{mode.nodes[2]}</span>
+            <span className="art-coordinate">INPUT → IDEA → IMPACT</span>
+          </div>
+          <p className="system-description" aria-live="polite">{mode.description}</p>
+          <div className="system-controls" aria-label="Explore engineering focus">{modes.map(({ label, icon: Icon }, i) => <button key={label} type="button" aria-pressed={active === i} onClick={() => setActive(i)}><Icon size={14} />{label}</button>)}</div>
+        </div>
+      </div>
+      <div className="hero-bottom"><span className="eyebrow">BUILT WITH INTENT. ALWAYS EVOLVING.</span><a href="#work" className="eyebrow">SCROLL TO EXPLORE <ArrowDown size={14} /></a></div>
     </section>
   );
 }

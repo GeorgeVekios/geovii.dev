@@ -61,7 +61,7 @@ export const projects: Project[] = [
       "Personal portfolio with a custom multi-theme system, responsive design, and smooth animations. Built with Next.js App Router and deployed on Vercel.",
     bullets: [
       "Built with Next.js App Router, React, and TypeScript with modular component architecture.",
-      "Implemented 9-theme color system with localStorage persistence and responsive mobile navigation.",
+      "Implemented 10-theme color system with localStorage persistence and responsive mobile navigation.",
       "Deployed via Vercel CI/CD with custom domain, SEO metadata, and optimized performance."
     ],
     image: "",

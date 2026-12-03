@@ -10,6 +10,7 @@ const links = [
   { href: "/about", label: "About" },
   { href: "/experience", label: "Experience" },
   { href: "/projects", label: "Projects" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export default function Header() {
@@ -18,13 +19,13 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-30 backdrop-blur-md bg-background/80 border-b border-border">
-      <div className="max-w-5xl mx-auto px-4 sm:px-10 lg:px-16 h-14 flex items-center justify-between">
+      <div className="max-w-[1248px] mx-auto px-6 sm:px-10 h-20 flex items-center justify-between">
         {/* Logo */}
         <Link
           href="/"
-          className="font-semibold tracking-tight text-accent hover:text-accent-hover transition-colors"
+          className="text-2xl font-bold tracking-tight hover:text-accent transition-colors"
         >
-          {site.headerName}
+          {site.headerName}<span className="brand-star">*</span>
         </Link>
 
         {/* Desktop nav */}
@@ -35,6 +36,7 @@ export default function Header() {
               <Link
                 key={href}
                 href={href}
+                aria-current={active ? "page" : undefined}
                 className={`transition-colors ${
                   active
                     ? "text-accent font-medium"
@@ -56,6 +58,8 @@ export default function Header() {
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="sm:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border hover:border-accent/50 hover:text-accent transition-colors"
             aria-label="Toggle menu"
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation"
           >
             {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -64,7 +68,7 @@ export default function Header() {
 
       {/* Mobile nav dropdown */}
       {mobileMenuOpen && (
-        <nav className="sm:hidden border-t border-border bg-background/95 backdrop-blur-md">
+        <nav id="mobile-navigation" className="sm:hidden border-t border-border bg-background/95 backdrop-blur-md">
           <div className="px-4 py-3 space-y-1">
             {links.map(({ href, label }) => {
               const active = pathname === href;

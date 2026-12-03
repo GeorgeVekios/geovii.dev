@@ -5,6 +5,7 @@ import { Shuffle } from "lucide-react";
 
 // Theme definitions with display info
 const themes = [
+  { id: "studio", name: "studio", dots: ["#c1ed83", "#151715", "#eeeee7"] },
   { id: "vscode", name: "vscode", dots: ["#569cd6", "#1e1e1e", "#d4d4d4"] },
   { id: "cyberspace", name: "cyberspace", dots: ["#7dffbc", "#00ff88", "#c9abff"] },
   { id: "8008", name: "8008", dots: ["#939eae", "#f89faf", "#2d2d2d"] },
@@ -34,18 +35,19 @@ function ThemeDots({ dots, size = "sm" }: { dots: readonly string[]; size?: "sm"
 }
 
 export default function ThemePicker() {
-  const [currentTheme, setCurrentTheme] = useState<ThemeId>("vscode");
+  const [currentTheme, setCurrentTheme] = useState<ThemeId>("studio");
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   // Load theme from localStorage on mount
   useEffect(() => {
-    const saved = localStorage.getItem("theme") as ThemeId | null;
+    let saved: string | null = null;
+    try { saved = localStorage.getItem("theme"); } catch { /* Storage may be disabled. */ }
     if (saved && themes.some((t) => t.id === saved)) {
-      setCurrentTheme(saved);
+      setCurrentTheme(saved as ThemeId);
       document.documentElement.setAttribute("data-theme", saved);
     } else {
-      document.documentElement.setAttribute("data-theme", "vscode");
+      document.documentElement.setAttribute("data-theme", "studio");
     }
   }, []);
 
@@ -62,7 +64,7 @@ export default function ThemePicker() {
 
   const selectTheme = (themeId: ThemeId) => {
     setCurrentTheme(themeId);
-    localStorage.setItem("theme", themeId);
+    try { localStorage.setItem("theme", themeId); } catch { /* Theme still works for this visit. */ }
     document.documentElement.setAttribute("data-theme", themeId);
     setIsOpen(false);
   };
@@ -76,12 +78,14 @@ export default function ThemePicker() {
   const current = themes.find((t) => t.id === currentTheme) ?? themes[0];
 
   return (
-    <div className="relative" ref={dropdownRef}>
+    <div className="relative" ref={dropdownRef} onKeyDown={(event) => { if (event.key === "Escape") { setIsOpen(false); dropdownRef.current?.querySelector("button")?.focus(); } }}>
       {/* Trigger button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="flex items-center gap-1.5 sm:gap-2 px-2 py-1.5 rounded-lg border border-border hover:border-accent/50 transition-colors"
         aria-label="Select theme"
+        aria-expanded={isOpen}
+        aria-controls="theme-options"
       >
         <Shuffle className="h-3.5 w-3.5 text-muted" />
         <span className="hidden sm:inline text-xs font-mono text-muted">{current.name}</span>
@@ -90,10 +94,11 @@ export default function ThemePicker() {
 
       {/* Dropdown */}
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-56 py-2 bg-surface border border-border rounded-xl shadow-lg z-50">
+        <div id="theme-options" className="absolute right-0 mt-2 w-56 py-2 bg-surface border border-border rounded-xl shadow-lg z-50">
           {themes.map((theme) => (
             <button
               key={theme.id}
+              aria-pressed={theme.id === currentTheme}
               onClick={() => selectTheme(theme.id)}
               className={`w-full flex items-center justify-between px-3 py-2 text-sm hover:bg-surface-hover transition-colors ${
                 theme.id === currentTheme ? "text-accent" : "text-foreground"
