@@ -1,49 +1,59 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono, Newsreader } from "next/font/google";
+import { site } from "@/data/site";
 import "./globals.css";
-import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
-import MotionProvider from "@/components/shared/MotionProvider";
+
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "George Vekios - Portfolio",
-  description:
-    "AI-first developer solving complex, intricate problems at organizational scale.",
-  icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
-    apple: "/favicon.svg",
+  metadataBase: new URL(`https://${site.domain}`),
+  title: {
+    default: `${site.name} — ${site.role}, ${site.org}`,
+    template: `%s — ${site.name}`,
   },
+  description: site.description,
+  authors: [{ name: site.name, url: `https://${site.domain}` }],
+  openGraph: {
+    title: site.name,
+    description: site.description,
+    url: "/",
+    siteName: site.domain,
+    type: "website",
+  },
+  icons: { icon: "/favicon.svg" },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export const viewport: Viewport = {
+  themeColor: "#121212",
+  colorScheme: "dark",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable}`} data-theme="studio">
-      <body className="min-h-screen bg-background text-foreground antialiased">
-        <MotionProvider>
-          <div className="min-h-screen flex flex-col">
-            <a href="#main-content" className="skip-link">Skip to content</a>
-            <Header />
-            <main id="main-content" className="flex-1 px-6 sm:px-10 lg:px-16 py-10">
-              {children}
-            </main>
-            <Footer />
-          </div>
-        </MotionProvider>
+    <html lang="en" className={`${newsreader.variable} ${geistSans.variable} ${geistMono.variable}`}>
+      <body>
+        <a href="#main" className="skip">
+          Skip to content
+        </a>
+        {children}
       </body>
     </html>
   );

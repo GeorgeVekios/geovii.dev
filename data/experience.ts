@@ -1,55 +1,49 @@
-import { Experience } from "@/types";
+import type { Education, Experience } from "@/types";
 
 export const experience: Experience[] = [
   {
     company: "Department of War",
-    role: "Member of Technical Staff (GS-14)",
     team: "Chief Digital and Artificial Intelligence Office (CDAO)",
+    role: "Member of Technical Staff",
     start: "Aug 2026",
     end: "Present",
     bullets: [
-      "Build AI-first, mission-oriented software to solve complex and intricate problems at organizational scale.",
-      "Apply AI-native development practices to help deliver modern digital capabilities across one of the largest organizations in the world.",
+      "Build AI-first, mission-oriented software to solve complex problems at organizational scale.",
+      "Apply AI-native engineering practices to deliver modern digital capabilities across one of the largest organizations in the world.",
     ],
   },
   {
     company: "RSM US LLP",
-    role: "Technical Consulting Associate",
-    team: "Modern Work",
+    role: "Technical Consultant",
+    focus: "Modern Work",
     start: "Oct 2025",
     end: "Jul 2026",
     bullets: [
       "Integrated Microsoft 365 solutions, specializing in SharePoint migrations, Power Automate, and Power Apps.",
-      "Utilized Microsoft Copilot to optimize workflows and assisted clients in understanding Copilot applications.",
-      "Collaborated with Modern Work teams to deliver scalable M365 solutions improving automation and collaboration.",
+      "Applied Microsoft Copilot to optimize workflows and guided clients through practical Copilot adoption.",
     ],
-    link: "https://rsmus.com",
   },
   {
     company: "RSM US LLP",
     role: "Technical Consultant Intern",
-    team: "Content Team",
+    focus: "Content",
     start: "Jun 2024",
     end: "Aug 2024",
     bullets: [
-      "Developed custom Power Platform solutions within SharePoint and Azure.",
-      "Reduced manual data transfer errors by 70% through automation workflows using PowerShell and Power Automate.",
-      "Led migrations from on-premises to SharePoint and Azure cloud systems, enhancing scalability and agility by 50%.",
+      "Built custom Power Platform and Azure solutions, reducing manual data transfer errors by 70% using PowerShell and Power Automate.",
+      "Led migrations from on-premises systems to SharePoint and Azure, improving scalability and agility by 50%.",
     ],
-    link: "https://rsmus.com",
   },
   {
     company: "RSM US LLP",
     role: "Technical Consultant Intern",
-    team: "Collaboration & Voice Team",
+    focus: "Collaboration & Voice",
     start: "Jun 2023",
     end: "Aug 2023",
     bullets: [
-      "Enhanced client productivity by streamlining communication and collaboration workflows.",
-      "Developed Microsoft Teams and SharePoint adoption roadmaps, leading training that increased user adoption by 60%.",
-      "Resolved technical issues during Microsoft Teams implementations, achieving an 80% troubleshooting success rate.",
+      "Developed Microsoft Teams and SharePoint adoption roadmaps and training, increasing user adoption by 60%.",
+      "Resolved complex Teams implementation issues with an 80% troubleshooting resolution rate.",
     ],
-    link: "https://rsmus.com",
   },
   {
     company: "Lebanon School District",
@@ -57,10 +51,16 @@ export const experience: Experience[] = [
     start: "Jun 2022",
     end: "Aug 2022",
     bullets: [
-      "Prepared 1,000+ devices for fall deployment by managing enrollment data and tracking progress to meet deadlines.",
-      "Automated student device assignments in inventory, developing custom Bash scripts to reduce assignment time by 70%.",
-      "Maintained district network infrastructure, upgrading cabling and verifying endpoint connectivity for 1+ gigabit speeds.",
+      "Prepared 1,000+ devices for deployment and wrote custom Bash scripts that cut inventory assignment time by 70%.",
+      "Upgraded district network cabling and verified endpoint connectivity for 1+ gigabit speeds.",
     ],
-    link: "https://www.lebanon.k12.pa.us/",
   },
 ];
+
+export const education: Education = {
+  school: "Temple University",
+  degree: "B.S. Information Science & Technology",
+  end: "Dec 2025",
+  location: "Philadelphia, PA",
+  notes: ["Certificate in Computer Security and Digital Forensics", "Dean’s List 2025"],
+};
