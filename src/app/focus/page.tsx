@@ -52,9 +52,9 @@ export default function FocusPage() {
             today that I wouldn’t have thought possible for myself as a computer science student.
           </p>
           <p>
-            I think a lot about what the equivalent of that is for someone working in medicine or
-            physics. What’s the idea they’ve had in the back of their mind for years that they
-            might finally get to try?
+            I think a lot about what happens when that same sense of empowerment reaches people
+            working in medicine, science, education, and countless other fields. What becomes
+            possible when more people have the means to pursue ideas that were once beyond their reach?
           </p>
           <p>
             I doubt any of us have a very good mental model for where this is going. That’s part of
