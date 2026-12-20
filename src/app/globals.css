@@ -262,6 +262,10 @@ ul {
   font-optical-sizing: auto;
 }
 
+.home .name span + span {
+  padding-top: 0.14em;
+}
+
 .name span {
   display: block;
 }
