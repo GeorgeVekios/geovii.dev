@@ -27,10 +27,10 @@ export default function ProjectsPage() {
           <span>Work</span>
         </h1>
         <p className="line">
-          Three builds, each with a short case study: <em>problem, architecture, tradeoff, outcome.</em>
+          A selection of independent and academic projects, documenting how I approach problems, make tradeoffs, and build software.
         </p>
       </LatticeIndex>
-      <p className="note">Earlier university and hackathon work. Work at the SIO is not published here.</p>
+      <p className="note">My work at the SIO is private.</p>
     </SiteShell>
   );
 }

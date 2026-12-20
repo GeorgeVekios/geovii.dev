@@ -35,7 +35,7 @@ export const pillars: IndexEntry[] = [
     href: "/focus",
     n: "02",
     title: "Focus",
-    description: "SI-native systems & agent workflows",
+    description: "How I build with agents & what’s next",
     meta: "Craft",
     shape: "boundary",
     fig: "Fig. 2",
@@ -53,21 +53,26 @@ export const pillars: IndexEntry[] = [
   },
 ];
 
-export const focusPrinciples = [
+export const focusWorkflow = [
   {
     n: "01",
-    title: "Deterministic core, model-assisted edges",
-    body: "Keep state, auth, contracts, and operations predictable; apply models where synthesis and ambiguity actually live.",
+    title: "Building with agents",
+    body: "I usually start by talking through the architecture. Once I have a picture of how the pieces fit together, I direct a team of coding agents to build and test them in parallel.",
   },
   {
     n: "02",
-    title: "Model-portable agent workflows",
-    body: "Design evaluation loops, tool interfaces, and orchestration that survive underlying model and provider changes.",
+    title: "Different models, different taste",
+    body: "Even when I know exactly how I want a screen to look, I like to give a few models the same brief and see what they come up with. Every so often one of them changes my mind.",
   },
   {
     n: "03",
-    title: "Operable software over demos",
-    body: "Clear service boundaries, automated deployment pipelines, and decision interfaces that expose assumptions honestly.",
+    title: "The final pass",
+    body: "After the agents finish testing, I still like to sit down and use the thing myself. Click through it, scroll around, try it on my phone. There’s a difference between something working exactly as specified and feeling right.",
+  },
+  {
+    n: "04",
+    title: "The beginnings of a home lab",
+    body: "I can dictate an idea into my phone and have agents start building it on a Mac mini at home, with my laptop still in my bag. Eventually, I’d love to run a personal assistant on my own hardware, with a local model that knows my projects and how I work.",
   },
 ] as const;
 

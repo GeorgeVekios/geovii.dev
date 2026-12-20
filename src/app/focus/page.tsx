@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import SiteShell from "@/components/site/SiteShell";
 import LivingLattice from "@/components/visual/LivingLattice";
-import { focusPrinciples, site } from "@/data/site";
+import { focusWorkflow, site } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Focus",
-  description: "How I build SI-native systems and agent workflows: three working principles.",
+  description: "How I build with coding agents, what I want from a home lab, and why I’m optimistic about SI.",
 };
 
 export default function FocusPage() {
@@ -21,28 +21,50 @@ export default function FocusPage() {
           <span>Focus</span>
         </h1>
         <p className="line">
-          <em>SI-native systems and agent workflows</em>, where deterministic software meets model-assisted judgment.
+          I’ve always found it easier to picture a system in my head than to write it into existence.{" "}
+          <em>That gap has gotten remarkably small.</em>
         </p>
         <LivingLattice className="stage__object" shape="boundary" fig="Fig. 2" caption="Boundary" />
       </div>
 
-      <section className="ledger" aria-labelledby="principles">
+      <section className="ledger" aria-labelledby="workflow">
         <div className="ledger__head">
-          <h2 id="principles">Working principles</h2>
+          <h2 id="workflow">How I work</h2>
         </div>
         <ol className="ledger__rows">
-          {focusPrinciples.map((p) => (
-            <li className="ledger__row ledger__row--thesis" key={p.n}>
-              <p className="ledger__n">{p.n}</p>
-              <h3 className="ledger__title">{p.title}</h3>
-              <p className="ledger__text">{p.body}</p>
+          {focusWorkflow.map((entry) => (
+            <li className="ledger__row ledger__row--thesis" key={entry.n}>
+              <p className="ledger__n">{entry.n}</p>
+              <h3 className="ledger__title">{entry.title}</h3>
+              <p className="ledger__text">{entry.body}</p>
             </li>
           ))}
         </ol>
       </section>
 
+      <section className="ledger" aria-labelledby="outlook">
+        <div className="ledger__head">
+          <h2 id="outlook">Outlook</h2>
+        </div>
+        <div className="focus-outlook">
+          <p>
+            My optimism about SI comes largely from my own experience with it. I can build things
+            today that I wouldn’t have thought possible for myself as a computer science student.
+          </p>
+          <p>
+            I think a lot about what the equivalent of that is for someone working in medicine or
+            physics. What’s the idea they’ve had in the back of their mind for years that they
+            might finally get to try?
+          </p>
+          <p>
+            I doubt any of us have a very good mental model for where this is going. That’s part of
+            what makes it such an extraordinary time to be building.
+          </p>
+        </div>
+      </section>
+
       <p className="coda">
-        Off the clock, an ongoing curiosity about physical SI and robotics. Personal writing and the archive live at{" "}
+        My personal writing and archive live at{" "}
         <a href={site.personal} target="_blank" rel="noopener noreferrer" className="inline-link">
           {site.personalLabel} ↗
         </a>

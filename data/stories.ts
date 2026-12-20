@@ -11,17 +11,17 @@ export const stories: Story[] = [
     summary:
       "A web platform for evolutionary gene and genome analysis, built on independent services and a repeatable deployment pipeline.",
     role: "Co-lead · backend & deployment",
-    status: "Live · academic team project",
+    status: "Archived academic project",
     stack: ["C# / ASP.NET Core", "REST APIs", "AWS Lightsail", "Linux · Nginx", "GitHub Actions"],
-    links: [{ label: "phylodivas.com", href: "https://phylodivas.com/" }],
+    links: [],
     problem:
-      "Evolutionary analysis needs an interface researchers can use and services a small team can actually operate.",
+      "Researchers needed an interface for evolutionary analysis, and the team needed services it could operate.",
     architecture:
-      "Independent REST APIs in C# separate backend responsibilities, served from Linux on AWS Lightsail behind Nginx, systemd, and SSL.",
+      "Independent C# REST APIs separated backend responsibilities. The team hosted them on AWS Lightsail with Linux, Nginx, systemd, and SSL.",
     tradeoff:
-      "Service boundaries over a single monolith: more moving parts to deploy, in exchange for analysis features that change independently.",
+      "Separating the services added deployment complexity and let the team update analysis features independently.",
     outcome:
-      "A live platform with GitHub Actions carrying every change from repository to build, test, and deployment.",
+      "The team deployed the platform and used GitHub Actions to build, test, and deploy changes.",
     figure: { shape: "phylodivas", caption: "Helix" },
   },
   {
@@ -34,9 +34,9 @@ export const stories: Story[] = [
     summary:
       "Program requirements, cost assumptions, and career context in one place, so the tradeoffs of a complicated choice are easier to see.",
     role: "Solo · SI-assisted build",
-    status: "Local prototype",
+    status: "Live · independent project",
     stack: ["React", "TypeScript", "Research synthesis", "Information design"],
-    links: [],
+    links: [{ label: "Visit Degree & Direction", href: "https://degree-and-direction.georgevekios.chatgpt.site/#" }],
     problem:
       "Online degree information rarely arrives comparable: tuition per credit or per term, shifting transfer rules, wages mistaken for promises.",
     architecture:

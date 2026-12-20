@@ -710,6 +710,22 @@ ul {
   max-width: 46ch;
 }
 
+.focus-outlook {
+  border-top: 1px solid var(--hair);
+  padding-top: 22px;
+  font-family: var(--serif);
+  font-size: clamp(18px, 2vw, 21px);
+  line-height: 1.45;
+}
+
+.focus-outlook p {
+  max-width: 62ch;
+}
+
+.focus-outlook p + p {
+  margin-top: 1em;
+}
+
 .coda,
 .note {
   margin-top: 28px;

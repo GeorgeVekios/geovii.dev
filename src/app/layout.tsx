@@ -6,7 +6,6 @@ import "./globals.css";
 const newsreader = Newsreader({
   variable: "--font-newsreader",
   subsets: ["latin"],
-  weight: ["400", "500"],
   style: ["normal", "italic"],
   display: "swap",
 });

@@ -75,21 +75,19 @@ export default async function StoryPage({ params }: { params: Promise<Params> })
             ))}
           </dd>
         </div>
-        <div>
-          <dt>Links</dt>
-          <dd>
-            {story.links.length ? (
-              story.links.map((link) => (
+        {story.links.length > 0 && (
+          <div>
+            <dt>Links</dt>
+            <dd>
+              {story.links.map((link) => (
                 <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
                   {link.label}
                   <sup>↗</sup>
                 </a>
-              ))
-            ) : (
-              <span className="spec__muted">Not deployed · runs locally</span>
-            )}
-          </dd>
-        </div>
+              ))}
+            </dd>
+          </div>
+        )}
       </dl>
 
       <section className="grid4" aria-label="Case study">
